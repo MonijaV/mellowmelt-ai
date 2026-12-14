@@ -281,22 +281,61 @@ app_license = "mit"
 
 
 doc_events = {
-	"Quotation": {
-		"on_submit": "mellowmelt.quotation_events.update_custom_cake_order_on_submit",
+    "Quotation": {
+        "on_submit": [
+            "mellowmelt.quotation_events.update_custom_cake_order_on_submit",
+            "mellowmelt.mellowmelt.doctype.bake_studio_service_booking.bake_studio_service_booking.link_submitted_quotation_to_booking"
+        ],
         "on_cancel": "mellowmelt.quotation_events.update_custom_cake_order_on_cancel"
-	},
+    },
+
     "Sales Order": {
-        "on_submit": "mellowmelt.sales_order_events.update_custom_cake_order_on_submit",
+        "on_submit": [
+            "mellowmelt.sales_order_events.update_custom_cake_order_on_submit",
+            "mellowmelt.mellowmelt.doctype.bake_studio_service_booking.bake_studio_service_booking.update_booking_on_sales_order_submit"
+        ],
         "on_cancel": "mellowmelt.sales_order_events.update_custom_cake_order_on_cancel"
     },
-    "Work Order" : {
-            "on_submit" : "mellowmelt.work_order_events.update_cake_order_on_submit"
+
+    "Work Order": {
+        "before_insert": "mellowmelt.events.work_order.set_custom_cake_specifications",
+        "on_submit": "mellowmelt.work_order_events.update_cake_order_on_submit"
     },
+
     "Delivery Note": {
         "on_submit": "mellowmelt.delivery_note_events.update_custom_cake_order_on_submit"
     },
+
     "Stock Entry": {
-        "on_submit": "mellowmelt.stock_entry_events.update_cake_order_on_manufacture"
+        "on_submit": [
+            "mellowmelt.stock_entry_events.update_cake_order_on_manufacture",
+            "mellowmelt.mellowmelt.doctype.bake_studio_service_booking.bake_studio_service_booking.link_stock_entry_to_booking"
+        ]
+    },
+
+    "Payment Entry": {
+        "on_submit": [
+            "mellowmelt.payment_entry_events.update_custom_cake_order_status",
+            "mellowmelt.mellowmelt.doctype.bake_studio_service_booking.bake_studio_service_booking.update_booking_on_payment_submit"
+        ],
+        "on_cancel": "mellowmelt.payment_entry_events.update_custom_cake_order_status"
+    },
+    "Serial and Batch Bundle": {
+        "before_submit": "mellowmelt.expiry_management.validate_batch_expiry"
+    }
+}
+
+
+override_whitelisted_methods = {
+    "erpnext.selling.doctype.sales_order.sales_order.make_work_orders":
+        "mellowmelt.api.sales_order.make_work_orders"
+}
+
+scheduler_events = {
+    "cron": {
+        "* * * * *": [
+            "mellowmelt.mellowmelt.doctype.bake_studio_service_booking.bake_studio_service_booking.cancel_expired_bake_studio_bookings"
+        ]
     }
 }
 

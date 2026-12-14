@@ -20,24 +20,21 @@ class CustomCakeOrder(Document):
 		if len(rates)!=1:
 			frappe.throw(f"Invalid or Disabled Pricing for {customization_type}:{option}")
 		return flt(rates[0].surcharge_amount)
-
-	def calculate_custom_cake_price(self,base_price):
+	def calculate_custom_cake_price(self, base_price):
 		filling = 0
 		message = 0
-
 		if self.cake_filling:
-			filling = self.get_customization_surcharge("Filling",self.cake_filling)
-		decoration_charge = self.get_customization_surcharge("Decoration",self.decoration_type)
-
+			filling = self.get_customization_surcharge("Filling", self.cake_filling)
+			decoration_charge = self.get_customization_surcharge("Decoration", self.decoration_type)
 		if self.cake_message:
-			self.get_customization_surcharge("Message","Personalised Message")
-
+			message = self.get_customization_surcharge("Message", "Personalized Message")
 		return {
-			"base_price":base_price,
-			"filling_charge":filling,
-			"decoration_charge":decoration_charge,
-			"message_charge":message,
-			"total_price":(base_price + filling + decoration_charge + message)}
+        "base_price": base_price,
+        "filling_charge": filling,
+        "decoration_charge": decoration_charge,
+        "message_charge": message,
+        "total_price": (base_price + filling + decoration_charge + message)}
+
 
 	def validate_custom_cake_order(self):
 		if not self.quantity or self.quantity <= 0:
@@ -80,7 +77,7 @@ class CustomCakeOrder(Document):
 				("Base Cake", cake_row.item_name, prices["base_price"]),
 				("Filling", self.cake_filling, prices["filling_charge"]),
 				("Decoration", self.decoration_type, prices["decoration_charge"]),
-				("Personalised Message",self.cake_message,prices["message_charge"])]
+				("Personalized Message", self.cake_message, prices["message_charge"])]
 	
 		for component, description, amount in components:
 			total_component_amount = flt(amount) * flt(self.quantity)

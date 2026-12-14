@@ -93,8 +93,7 @@
    "depends_on": "eval:doc.delivery_type == \"Delivery\"",
    "fieldname": "delivery_address",
    "fieldtype": "Data",
-   "label": "Delivery Address",
-   "reqd": 1
+   "label": "Delivery Address"
   },
   {
    "fieldname": "cake_specifications_section",
@@ -188,7 +187,7 @@
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-12 17:20:14.558122",
+ "modified": "2026-12-14 18:07:28.449075",
  "modified_by": "Administrator",
  "module": "Mellowmelt",
  "name": "Custom Cake Order",
